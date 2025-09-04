@@ -11,7 +11,7 @@ env:
 jobs:
   pnpm:
     name: install dependencies (pnpm)
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
@@ -31,7 +31,7 @@ jobs:
   es-lint:
     name: check linting (es-lint)
     needs: [pnpm]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
@@ -54,7 +54,7 @@ jobs:
   ejs-lint:
     name: check linting (ejs-lint)
     needs: [pnpm]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
@@ -77,7 +77,7 @@ jobs:
   prettier:
     name: check format (prettier)
     needs: [pnpm]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
@@ -100,7 +100,7 @@ jobs:
   typescript:
     name: test compile (typescript)
     needs: [es-lint, ejs-lint, prettier]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
@@ -123,7 +123,7 @@ jobs:
   rollup:
     name: test compile (rollup)
     needs: [es-lint, ejs-lint, prettier]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
@@ -146,7 +146,7 @@ jobs:
   scss:
     name: test compile (scss)
     needs: [es-lint, ejs-lint, prettier]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Git checkout
         uses: actions/checkout@v3
@@ -173,7 +173,7 @@ jobs:
       && github.repository_owner == 'SkyCryptWebsite'
       && github.event_name != 'pull_request'
     needs: [typescript, rollup, scss]
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       packages: write
       contents: read
